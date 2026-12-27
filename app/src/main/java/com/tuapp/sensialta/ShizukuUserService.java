@@ -1,8 +1,7 @@
 package com.tuapp.sensialta;
 
-import android.os.RemoteException;
-import android.view.MotionEvent;
 import android.hardware.input.InputManager;
+import android.view.MotionEvent;
 
 import rikka.shizuku.SystemServiceHelper;
 
