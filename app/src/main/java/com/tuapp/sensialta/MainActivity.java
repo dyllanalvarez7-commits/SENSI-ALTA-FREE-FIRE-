@@ -104,6 +104,7 @@ public class MainActivity extends Activity {
         new Thread(() -> {
             String script =
                 "cmd game set --downscale 6.0 com.dts.freefiremax\n" +
+                "cmd game set --downscale 6.0 com.dts.freefireth\n" +
                 "settings put system windowsmgr.max_events_per_sec 300\n" +
                 "settings put secure touch_blocking_period 0\n" +
                 "settings put system high_touch_sensitivity_enable 1\n" +
