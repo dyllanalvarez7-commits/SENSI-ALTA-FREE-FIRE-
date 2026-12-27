@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensi Alta FF</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 24px; min-height: 100vh;
+    background: radial-gradient(circle at top, #131b26 0%, #0b0f14 70%);
+    color: #e6f1ff;
+    font-family: system-ui, -apple-system, Roboto, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  h1 {
+    font-size: 24px; letter-spacing: 1px; color: #00e5ff;
+    text-shadow: 0 0 14px rgba(0,229,255,.7);
+    margin-bottom: 6px; text-align: center;
+  }
+  .subtitle { font-size: 13px; color: #8aa0b8; margin-bottom: 22px; text-align: center; }
+  .card {
+    width: 100%; max-width: 420px; background: #121923;
+    border: 1px solid #1f2a3a; border-radius: 18px; padding: 22px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.55);
+  }
+  button {
+    width: 100%; padding: 16px; font-size: 16px; font-weight: 800;
+    border: none; border-radius: 14px; cursor: pointer;
+    color: #fff; margin-bottom: 12px;
+    transition: transform .1s ease, opacity .2s ease;
+  }
+  button:active { transform: scale(.97); opacity: .9; }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  #btnPermiso { background: linear-gradient(135deg, #0072ff, #00c6ff); box-shadow: 0 0 20px rgba(0,114,255,.45); }
+  #btnRun { background: linear-gradient(135deg, #ff3d00, #ff9100); box-shadow: 0 0 24px rgba(255,61,0,.55); }
+  .status-box {
+    margin-top: 8px; padding: 14px; background: #0b1017;
+    border: 1px solid #1c2736; border-radius: 12px;
+  }
+  #status {
+    font-size: 13px; line-height: 1.5; color: #9fb3c8;
+    white-space: pre-wrap; word-break: break-word; font-family: monospace;
+  }
+  .footer { margin-top: 16px; font-size: 11px; color: #5b7086; text-align: center; }
+</style>
+</head>
+<body>
+
+  <h1>🔥 SENSI ALTA FREE FIRE</h1>
+  <div class="subtitle">Permisos Shizuku + Comandos táctiles</div>
+
+  <div class="card">
+    <button id="btnPermiso" onclick="pedirPermiso()">🔐 DAR PERMISO A SHIZUKU</button>
+    <button id="btnRun" onclick="activar()">🔥 EJECUTAR COMANDOS</button>
+    <div class="status-box">
+      <div id="status">Estado: comprobando Shizuku...</div>
+    </div>
+    <div class="footer">Shizuku debe estar activo antes de usar la app</div>
+  </div>
+
+<script>
+  const btnPermiso = document.getElementById('btnPermiso');
+  const btnRun = document.getElementById('btnRun');
+  const status = document.getElementById('status');
+
+  function setStatus(txt) { status.textContent = txt; }
+
+  window.mostrarEstado = function(txt) { setStatus(txt); };
+
+  window.mostrarResultado = function(txt) {
+    setStatus('✅ Resultado:\n' + txt);
+    btnRun.disabled = false;
+  };
+
+  window.actualizarPermiso = function(concedido) {
+    if (concedido) {
+      btnPermiso.disabled = true;
+      btnPermiso.textContent = '✅ PERMISO CONCEDIDO';
+      setStatus('✅ Shizuku conectado y con permiso. Ya puedes ejecutar los comandos.');
+      btnRun.disabled = false;
+    } else {
+      btnPermiso.disabled = false;
+      btnPermiso.textContent = '🔐 DAR PERMISO A SHIZUKU';
+      btnRun.disabled = true;
+      setStatus('⚠️ Falta permiso de Shizuku. Pulsa el botón azul.');
+    }
+  };
+
+  function pedirPermiso() {
+    if (window.Android && typeof window.Android.solicitarPermiso === 'function') {
+      btnPermiso.disabled = true;
+      setStatus('⏳ Solicitando permiso a Shizuku...');
+      window.Android.solicitarPermiso();
+    } else {
+      setStatus('❌ Abre esta pantalla dentro de la APK (puente Android no disponible).');
+    }
+  }
+
+  function activar() {
+    if (window.Android && typeof window.Android.ejecutarScript === 'function') {
+      btnRun.disabled = true;
+      setStatus('⏳ Ejecutando comandos...');
+      window.Android.ejecutarScript();
+    } else {
+      setStatus('❌ Abre esta pantalla dentro de la APK (puente Android no disponible).');
+    }
+  }
+
+  window.addEventListener('load', () => {
+    if (window.Android && typeof window.Android.verificarEstado === 'function') {
+      window.Android.verificarEstado();
+    } else {
+      setStatus('❌ Puente Android no disponible.');
+    }
+  });
+</script>
+
+</body>
+</html>
