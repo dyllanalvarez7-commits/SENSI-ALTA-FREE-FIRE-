@@ -1,25 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.tuapp.sensialta">
 
-    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
-
-    <queries>
-        <package android:name="moe.shizuku.privileged.api" />
-    </queries>
+    <!-- Permiso para dibujar la ventana flotante sobre Free Fire -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <application
         android:allowBackup="true"
-        android:label="Sensi Alta"
+        android:label="SENSI ALTA FREE FIRE"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.NoActionBar">
-
-        <provider
-            android:name="rikka.shizuku.ShizukuProvider"
-            android:authorities="${applicationId}.shizuku"
-            android:multiprocess="false"
-            android:enabled="true"
-            android:exported="true"
-            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
         <activity
             android:name=".MainActivity"
@@ -29,5 +19,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Servicio de usuario de Shizuku para inyectar toques -->
+        <service
+            android:name=".TouchUserService"
+            android:exported="false" />
+
     </application>
 </manifest>
