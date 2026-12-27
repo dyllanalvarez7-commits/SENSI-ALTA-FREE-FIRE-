@@ -1,13 +1,10 @@
 package com.tuapp.sensialta;
 
-import android.os.IBinder;
-import android.view.InputDevice;
-import android.view.InputEvent;
-import android.view.MotionEvent;
-import android.os.SystemClock;
-import android.hardware.input.InputManager;
 import android.content.Context;
-import rikka.shizuku.Shizuku;
+import android.hardware.input.InputManager;
+import android.os.SystemClock;
+import android.view.InputDevice;
+import android.view.MotionEvent;
 
 public class TouchUserService extends ITouchService.Stub {
     private final Context context;
