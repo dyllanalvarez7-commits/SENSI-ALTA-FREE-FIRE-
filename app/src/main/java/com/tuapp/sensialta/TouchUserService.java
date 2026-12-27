@@ -7,8 +7,13 @@ import android.view.InputDevice;
 import android.view.MotionEvent;
 
 public class TouchUserService extends ITouchService.Stub {
-    private final Context context;
 
+    private Context context;
+
+    // Constructor vacío obligatorio para Shizuku
+    public TouchUserService() {}
+
+    // Constructor con Context (opcional)
     public TouchUserService(Context context) {
         this.context = context;
     }
@@ -29,7 +34,8 @@ public class TouchUserService extends ITouchService.Stub {
             long downTime = SystemClock.uptimeMillis();
             long eventTime = downTime;
 
-            MotionEvent down = MotionEvent.obtain(downTime, eventTime, MotionEvent.ACTION_DOWN, x1, y1, 0);
+            MotionEvent down = MotionEvent.obtain(downTime, eventTime,
+                    MotionEvent.ACTION_DOWN, x1, y1, 0);
             down.setSource(InputDevice.SOURCE_TOUCHSCREEN);
             im.injectInputEvent(down, InputManager.INJECT_INPUT_EVENT_MODE_ASYNC);
             down.recycle();
@@ -39,14 +45,16 @@ public class TouchUserService extends ITouchService.Stub {
                 eventTime = downTime + (duration * i / steps);
                 float x = x1 + (x2 - x1) * i / steps;
                 float y = y1 + (y2 - y1) * i / steps;
-                MotionEvent move = MotionEvent.obtain(downTime, eventTime, MotionEvent.ACTION_MOVE, x, y, 0);
+                MotionEvent move = MotionEvent.obtain(downTime, eventTime,
+                        MotionEvent.ACTION_MOVE, x, y, 0);
                 move.setSource(InputDevice.SOURCE_TOUCHSCREEN);
                 im.injectInputEvent(move, InputManager.INJECT_INPUT_EVENT_MODE_ASYNC);
                 move.recycle();
             }
 
             eventTime = downTime + duration;
-            MotionEvent up = MotionEvent.obtain(downTime, eventTime, MotionEvent.ACTION_UP, x2, y2, 0);
+            MotionEvent up = MotionEvent.obtain(downTime, eventTime,
+                    MotionEvent.ACTION_UP, x2, y2, 0);
             up.setSource(InputDevice.SOURCE_TOUCHSCREEN);
             im.injectInputEvent(up, InputManager.INJECT_INPUT_EVENT_MODE_ASYNC);
             up.recycle();
