@@ -2,7 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.tuapp.sensialta">
 
-    <!-- Permiso para dibujar la ventana flotante sobre Free Fire -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <application
@@ -20,7 +19,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Servicio de usuario de Shizuku para inyectar toques -->
         <service
             android:name=".TouchUserService"
             android:exported="false" />
